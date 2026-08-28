@@ -1,0 +1,60 @@
+[project]
+name = "derin-okuyucu"
+version = "1.0.0"
+description = "Akıllı Transkripsiyon & Konuşmacı Ayrıştırma Sistemi"
+authors = [{name = "Derin Okuyucu Team"}]
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+dependencies = [
+    "whisperx==3.8.6",
+    "pyannote.audio==4.0.7",
+    "faster-whisper>=1.2.0",
+    "ffmpeg-python",
+    "google-genai",
+    "gradio",
+    "reportlab",
+    "arabic-reshaper",
+    "python-bidi",
+    "soundfile",
+    "numpy<2.5.0",
+    "av==13.1.0",
+    "httpx",
+    "elevenlabs",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov",
+    "black",
+    "flake8",
+    "mypy",
+    "isort",
+]
+
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false

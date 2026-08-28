@@ -1,0 +1,12 @@
+# Geliştirme araçları
+
+pytest>=7.0.0
+pytest-cov
+black
+flake8
+mypy
+isort
+
+# Notebook/debug
+ipython
+jupyter

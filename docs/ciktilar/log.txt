@@ -1,0 +1,41 @@
+  Derin Okuyucu baslatiliyor... (tarayici otomatik acilacak)
+  Ilk acilis birkac saniye surebilir, lutfen bekleyin.
+  Kapatmak icin bu pencereyi kapatin.
+
+2026-07-04 08:54:25,642 - httpx - INFO - HTTP Request: GET https://api.gradio.app/pkg-version "HTTP/1.1 200 OK"
+* Running on local URL:  http://127.0.0.1:7860
+2026-07-04 08:54:26,832 - httpx - INFO - HTTP Request: GET http://127.0.0.1:7860/gradio_api/startup-events "HTTP/1.1 200 OK"
+2026-07-04 08:54:26,849 - httpx - INFO - HTTP Request: HEAD http://127.0.0.1:7860/ "HTTP/1.1 200 OK"
+* To create a public link, set `share=True` in `launch()`.
+D:\All_Projects\mp3&mp4_Derinokuyucu\venv\Lib\site-packages\gradio\routes.py:1368: StarletteDeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+  return await queue_join_helper(body, request, username)
+2026-07-04 08:54:35,091 - src.pipeline - INFO - [10%] Ses ayıklanıyor...
+2026-07-04 08:54:35,625 - src.pipeline - INFO - [20%] Transkripsiyon yapılıyor (WhisperX)...
+2026-07-04 08:54:35,625 - src.transcribe - INFO - GPU modunda çalışılıyor (int8)
+2026-07-04 08:54:35,625 - src.transcribe - INFO - WhisperX model yükleniyor: large-v3 (int8)
+2026-07-04 08:54:56 - whisperx.asr - INFO - No language specified, language will be detected for each audio file (increases inference time)
+2026-07-04 08:54:56 - whisperx.vads.pyannote - INFO - Performing voice activity detection using Pyannote...
+INFO: Lightning automatically upgraded your loaded checkpoint from v1.5.4 to v2.6.5. To apply the upgrade to your files permanently, run `python -m lightning.pytorch.utilities.upgrade_checkpoint D:\All_Projects\mp3&mp4_Derinokuyucu\venv\Lib\site-packages\whisperx\assets\pytorch_model.bin`
+2026-07-04 08:54:57,317 - lightning.pytorch.utilities.migration.utils - INFO - Lightning automatically upgraded your loaded checkpoint from v1.5.4 to v2.6.5. To apply the upgrade to your files permanently, run `python -m lightning.pytorch.utilities.upgrade_checkpoint D:\All_Projects\mp3&mp4_Derinokuyucu\venv\Lib\site-packages\whisperx\assets\pytorch_model.bin`
+2026-07-04 08:54:59,355 - src.transcribe - INFO - Ses dosyası yükleniyor...
+2026-07-04 08:54:59,415 - src.transcribe - INFO - Transkripsiyon başlıyor...
+D:\All_Projects\mp3&mp4_Derinokuyucu\venv\Lib\site-packages\pyannote\audio\utils\reproducibility.py:74: ReproducibilityWarning: TensorFloat-32 (TF32) has been disabled as it might lead to reproducibility issues and lower accuracy.
+It can be re-enabled by calling
+   >>> import torch
+   >>> torch.backends.cuda.matmul.allow_tf32 = True
+   >>> torch.backends.cudnn.allow_tf32 = True
+See https://github.com/pyannote/pyannote-audio/issues/1370 for more details.
+
+  warnings.warn(
+2026-07-04 08:55:18 - whisperx.asr - WARNING - Audio is shorter than 30s, language detection may be inaccurate
+2026-07-04 08:55:26 - whisperx.asr - INFO - Detected language: tr (1.00) in first 30s of audio
+2026-07-04 08:55:29,863 - src.transcribe - INFO - Algılanan dil: tr
+2026-07-04 08:55:29,863 - src.transcribe - INFO - Kelime hizalama modeli yükleniyor...
+2026-07-04 08:55:37,046 - src.transcribe - INFO - Kelime hizalama yapılıyor...
+2026-07-04 08:55:46,113 - src.transcribe - INFO - Hizalama tamamlandı
+2026-07-04 08:55:46,600 - src.transcribe - INFO - Transkripsiyon tamamlandı
+2026-07-04 08:55:46,601 - src.pipeline - INFO - HF token yok — konuşmacı ayrıştırma atlandı (ücretsiz mod).
+2026-07-04 08:55:46,601 - src.pipeline - INFO - [70%] Ham transkript hazırlanıyor (ücretsiz mod)...
+2026-07-04 08:55:46,601 - src.pipeline - INFO - Gemini anahtarı yok — LLM düzeltmesi atlandı (ücretsiz mod).
+2026-07-04 08:55:46,601 - src.pipeline - INFO - [90%] Sonuçlar kaydediliyor...
+2026-07-04 08:55:46,602 - src.pipeline - INFO - [100%] Tamamlandı!

@@ -1,0 +1,344 @@
+{
+  "app": {
+    "name": "Derin Okuyucu",
+    "name_en": "Deep Reader",
+    "version": "1.0.0",
+    "publisher": "Derin Okuyucu",
+    "publisher_en": "Deep Reader",
+    "url": "",
+    "support_url": "",
+    "updates_url": "",
+    "exe_name": "DerinOkuyucu.exe",
+    "launcher_bat": "Baslat.bat",
+    "default_install_dir": "{autopf}\\DerinOkuyucu",
+    "default_install_dir_en": "{autopf}\\DeepReader",
+    "app_id": "{9F2D7A1C-4E8B-3561-9C4D-A1E8F2B7C3D5}",
+    "minimum_windows_version": "6.1sp1",
+    "output_dir": "Output",
+    "output_base_filename": "DerinOkuyucu_Setup",
+    "compression": "lzma2/ultra64",
+    "solid_compression": true,
+    "setup_icon_filename": "",
+    "uninstall_icon_filename": "",
+    "wizard_image_small": "",
+    "wizard_image_completed": "",
+    "privileges_required": "admin",
+    "wizard_size_percent": 85,
+    "app_mutex_name": "DerinOkuyucu_9F2D7A1C_AppMutex"
+  },
+  "paths": {
+    "source_root": "..\\_dagitim\\DerinOkuyucu",
+    "python_subdir": "python",
+    "ffmpeg_subdir": "ffmpeg",
+    "assets_subdir": "assets",
+    "src_subdir": "..\\src",
+    "output_exe_dir": "..\\_dagitim"
+  },
+  "features": {
+    "desktop_shortcut": true,
+    "start_menu_shortcut": true,
+    "file_associations": {
+      "enabled": true,
+      "extensions": [
+        {
+          "ext": ".mp3",
+          "description": "Derin Okuyucu MP3 Ses Dosyasi",
+          "description_en": "Deep Reader MP3 Audio File",
+          "prog_id": "DerinOkuyucu.MP3",
+          "icon_index": 0
+        },
+        {
+          "ext": ".mp4",
+          "description": "Derin Okuyucu MP4 Video Dosyasi",
+          "description_en": "Deep Reader MP4 Video File",
+          "prog_id": "DerinOkuyucu.MP4",
+          "icon_index": 0
+        },
+        {
+          "ext": ".wav",
+          "description": "Derin Okuyucu WAV Ses Dosyasi",
+          "description_en": "Deep Reader WAV Audio File",
+          "prog_id": "DerinOkuyucu.WAV",
+          "icon_index": 0
+        },
+        {
+          "ext": ".m4a",
+          "description": "Derin Okuyucu M4A Ses Dosyasi",
+          "description_en": "Deep Reader M4A Audio File",
+          "prog_id": "DerinOkuyucu.M4A",
+          "icon_index": 0
+        },
+        {
+          "ext": ".ogg",
+          "description": "Derin Okuyucu OGG Ses Dosyasi",
+          "description_en": "Deep Reader OGG Audio File",
+          "prog_id": "DerinOkuyucu.OGG",
+          "icon_index": 0
+        },
+        {
+          "ext": ".flac",
+          "description": "Derin Okuyucu FLAC Ses Dosyasi",
+          "description_en": "Deep Reader FLAC Audio File",
+          "prog_id": "DerinOkuyucu.FLAC",
+          "icon_index": 0
+        },
+        {
+          "ext": ".avi",
+          "description": "Derin Okuyucu AVI Video Dosyasi",
+          "description_en": "Deep Reader AVI Video File",
+          "prog_id": "DerinOkuyucu.AVI",
+          "icon_index": 0
+        },
+        {
+          "ext": ".mkv",
+          "description": "Derin Okuyucu MKV Video Dosyasi",
+          "description_en": "Deep Reader MKV Video File",
+          "prog_id": "DerinOkuyucu.MKV",
+          "icon_index": 0
+        },
+        {
+          "ext": ".mov",
+          "description": "Derin Okuyucu MOV Video Dosyasi",
+          "description_en": "Deep Reader MOV Video File",
+          "prog_id": "DerinOkuyucu.MOV",
+          "icon_index": 0
+        }
+      ]
+    },
+    "uninstall": true,
+    "api_key_config": true,
+    "auto_open_after_install": true
+  },
+  "uninstall": {
+    "display_name": "Derin Okuyucu",
+    "display_name_en": "Deep Reader",
+    "publisher": "Derin Okuyucu",
+    "publisher_en": "Deep Reader",
+    "help_link": "",
+    "url_update_info": "",
+    "comments": "Derin Okuyucu - Akilli Transkripsiyon Sistemi",
+    "comments_en": "Deep Reader - Smart Transcription System",
+    "remove_user_data_on_uninstall": false
+  },
+  "api_keys": [
+    {
+      "key": "hf_token",
+      "label_tr": "HuggingFace Token (pyannote diarization icin)",
+      "label_en": "HuggingFace Token (for pyannote diarization)",
+      "help_tr": "https://huggingface.co/settings/tokens adresinden ucretsiz alabilirsiniz.",
+      "help_en": "Get it for free at https://huggingface.co/settings/tokens",
+      "env_name": "HF_TOKEN",
+      "required": false,
+      "password": false,
+      "default_value": ""
+    },
+    {
+      "key": "gemini_api_key",
+      "label_tr": "Gemini API Anahtari (Akilli parser icin)",
+      "label_en": "Gemini API Key (for smart parser)",
+      "help_tr": "https://ai.google.dev adresinden ucretsiz alabilirsiniz.",
+      "help_en": "Get it for free at https://ai.google.dev",
+      "env_name": "GEMINI_API_KEY",
+      "required": false,
+      "password": false,
+      "default_value": ""
+    },
+    {
+      "key": "elevenlabs_api_key",
+      "label_tr": "ElevenLabs API Anahtari (Opsiyonel - Katman B icin)",
+      "label_en": "ElevenLabs API Key (Optional - for Layer B)",
+      "help_tr": "https://elevenlabs.io adresinden alabilirsiniz.",
+      "help_en": "Get it at https://elevenlabs.io",
+      "env_name": "ELEVENLABS_API_KEY",
+      "required": false,
+      "password": false,
+      "default_value": ""
+    }
+  ],
+  "directories": {
+    "create": [
+      "input",
+      "output",
+      "models",
+      "config"
+    ],
+    "create_userdata": [
+      "{userappdata}\\DerinOkuyucu"
+    ]
+  },
+  "components": {
+    "main": {
+      "name_tr": "Ana Program",
+      "name_en": "Main Program",
+      "description_tr": "Derin Okuyucu'nun temel dosyalari (Python, ffmpeg, uygulama kodu)",
+      "description_en": "Core files of Deep Reader (Python, ffmpeg, application code)",
+      "required": true
+    },
+    "shortcuts": {
+      "name_tr": "Kisayollar",
+      "name_en": "Shortcuts",
+      "description_tr": "Masaustu ve Baslat Menusu kisayollari",
+      "description_en": "Desktop and Start Menu shortcuts",
+      "required": false
+    },
+    "associations": {
+      "name_tr": "Dosya Iliskilendirmesi",
+      "name_en": "File Associations",
+      "description_tr": "MP3, MP4 ve diger medya dosyalarini Derin Okuyucu ile acma",
+      "description_en": "Open MP3, MP4 and other media files with Deep Reader",
+      "required": false
+    }
+  },
+  "tasks": {
+    "desktopicon": {
+      "default_checked": false,
+      "name_tr": "Masaustu kisa yol olustur",
+      "name_en": "Create a desktop shortcut",
+      "group_tr": "Ekstra kisayollar:",
+      "group_en": "Additional icons:"
+    },
+    "fileassoc": {
+      "default_checked": false,
+      "name_tr": "Medya dosyalarini Derin Okuyucu ile iliskilendir",
+      "name_en": "Associate media files with Deep Reader",
+      "group_tr": "Dosya iliskilendirmesi:",
+      "group_en": "File associations:"
+    }
+  },
+  "languages": {
+    "tr": {
+      "locale_code": "turkish",
+      "lang_id": "$041F",
+      "wizard": {
+        "welcome_title": "Derin Okuyucu Kurulumuna Hos Geldiniz",
+        "welcome_subtitle": "Bu sihirbaz, Derin Okuyucu'yu bilgisayariniza kuracaktir.",
+        "welcome_prompt": "Kuruluma devam etmek icin 'Ileri' butonuna tiklayin.",
+        "license_title": "Lisans Sozlesmesi",
+        "license_subtitle": "Kuruluma devam etmeden once lisans sozlesmesini okuyunuz.",
+        "license_accept": "Lisans sozlesmesini kabul ediyorum",
+        "license_decline": "Lisans sozlesmesini kabul etmiyorum",
+        "select_dir_title": "Hedef Klasor Secin",
+        "select_dir_subtitle": "Derin Okuyucu'yu nereye kurmak istediginizi secin.",
+        "select_dir_prompt": "Kurulum klasoru:",
+        "select_dir_browse": "Gozat...",
+        "select_dir_space": "Gerekli alan:",
+        "select_dir_available": "Uygun alan:",
+        "select_components_title": "Bilesenleri Secin",
+        "select_components_subtitle": "Kurmak istediginiz bilesenleri secin.",
+        "select_components_prompt": "Hangi bilesenleri kurmak istiyorsunuz?",
+        "select_startmenu_title": "Baslat Menusu Klasoru Secin",
+        "select_startmenu_subtitle": "Program kisayollarinin yerlestirilecegi klasoru secin.",
+        "select_startmenu_prompt": "Klasor:",
+        "select_startmenu_noicons": "Baslat Menusu'ne kisayol ekleme",
+        "api_config_title": "API Anahtarlarini Yapilandir",
+        "api_config_subtitle": "Asagidaki anahtarlari girin (daha sonra .env dosyasindan degistirebilirsiniz).",
+        "api_config_description": "Tum alanlar opsiyoneldir. Istediginiz zaman ekleyebilirsiniz. Her alanin uzerine geldiginde yardim linki gorunur.",
+        "api_config_skip": "API anahtari girme (sonra ayarlayabilirim)",
+        "ready_title": "Kuruluma Hazir",
+        "ready_subtitle": "Kurulumu simdi baslatmak icin 'Kur' butonuna tiklayin.",
+        "ready_prompt": "Kurulum ayarlari hazir. Kuruluma baslamak icin 'Kur' butonuna tiklayin.",
+        "ready_location": "Hedef klasor:",
+        "ready_components": "Bilesenler:",
+        "ready_startmenu": "Baslat Menusu klasoru:",
+        "installing_title": "Kuruluyor...",
+        "installing_subtitle": "Lutfen bekleyin, Derin Okuyucu kuruluyor.",
+        "complete_title": "Kurulum Tamamlandi",
+        "complete_subtitle": "Derin Okuyucu basariyla kuruldu.",
+        "complete_prompt": "'Bitir' butonuna tiklayarak kurulumu tamamlayin.",
+        "complete_run_now": "Derin Okuyucu'yu simdi calistir",
+        "complete_open_folder": "Kurulum klasorunu ac",
+        "complete_readme": "README dosyasini oku",
+        "uninstall_confirm": "Derin Okuyucu'yu kaldirmak istediginizden emin misiniz? Kullanici verileri korunacaktir.",
+        "uninstall_confirm_with_data": "Derin Okuyucu'yu ve tum kullanici verilerini kaldirmak istediginizden emin misiniz? Bu islem geri alinamaz!",
+        "uninstall_title": "Derin Okuyucu Kaldirma",
+        "finish": "Bitir",
+        "back": "Geri",
+        "next": "Ileri",
+        "cancel": "Iptal",
+        "install": "Kur",
+        "yes": "Evet",
+        "no": "Hayir",
+        "ok": "Tamam",
+        "error_write_env": ".env dosyasi yazilamadi. Lutfen klasor izinlerini kontrol edin.",
+        "info_old_version": "Derin Okuyucu'nun eski bir surumu bilgisayarinizda bulunuyor. Devam etmeden once kaldirmak ister misiniz?",
+        "info_close_app": "Kuruluma devam edebilmek icin calisan Derin Okuyucu pencerelerini kapatin."
+      },
+      "messages": {
+        "install_success": "Derin Okuyucu basariyla kuruldu!",
+        "uninstall_success": "Derin Okuyucu basariyla kaldirildi.",
+        "reboot_required": "Degisikliklerin etkili olmasi icin bilgisayarinizi yeniden baslatmaniz gerekir. Simdi yeniden baslatilsin mi?",
+        "dir_not_empty": "Secilen klasor bos degil. Devam etmek istiyor musunuz?",
+        "no_admin": "Bu kurulum yonetici haklari gerektirir. Lutfen Yonetici olarak calistirin.",
+        "old_version_found": "Eski surum algilandi. Devam etmeden once kaldirilsin mi?",
+        "close_app": "Lutfen once Derin Okuyucu'yu kapatin."
+      }
+    },
+    "en": {
+      "locale_code": "english",
+      "lang_id": "$0409",
+      "wizard": {
+        "welcome_title": "Welcome to the Deep Reader Setup",
+        "welcome_subtitle": "This wizard will install Deep Reader on your computer.",
+        "welcome_prompt": "Click 'Next' to continue with the installation.",
+        "license_title": "License Agreement",
+        "license_subtitle": "Please read the license agreement before continuing.",
+        "license_accept": "I accept the license agreement",
+        "license_decline": "I do not accept the license agreement",
+        "select_dir_title": "Select Destination Location",
+        "select_dir_subtitle": "Select where you want to install Deep Reader.",
+        "select_dir_prompt": "Installation folder:",
+        "select_dir_browse": "Browse...",
+        "select_dir_space": "Required space:",
+        "select_dir_available": "Available space:",
+        "select_components_title": "Select Components",
+        "select_components_subtitle": "Select the components you want to install.",
+        "select_components_prompt": "Which components should be installed?",
+        "select_startmenu_title": "Select Start Menu Folder",
+        "select_startmenu_subtitle": "Select the folder where program shortcuts will be placed.",
+        "select_startmenu_prompt": "Folder:",
+        "select_startmenu_noicons": "Don't create Start Menu shortcuts",
+        "api_config_title": "Configure API Keys",
+        "api_config_subtitle": "Enter your API keys below (you can change them later in the .env file).",
+        "api_config_description": "All fields are optional. You can fill them at any time. Hover over each field to see the help URL.",
+        "api_config_skip": "Skip API keys for now (I'll configure them later)",
+        "ready_title": "Ready to Install",
+        "ready_subtitle": "Click 'Install' to begin the installation.",
+        "ready_prompt": "Setup is now ready to begin installing. Click 'Install' to proceed.",
+        "ready_location": "Destination location:",
+        "ready_components": "Components:",
+        "ready_startmenu": "Start Menu folder:",
+        "installing_title": "Installing...",
+        "installing_subtitle": "Please wait while Deep Reader is being installed.",
+        "complete_title": "Completing the Deep Reader Setup",
+        "complete_subtitle": "Deep Reader has been successfully installed.",
+        "complete_prompt": "Click 'Finish' to close this wizard.",
+        "complete_run_now": "Launch Deep Reader now",
+        "complete_open_folder": "Open installation folder",
+        "complete_readme": "Read the README file",
+        "uninstall_confirm": "Are you sure you want to uninstall Deep Reader? Your user data will be preserved.",
+        "uninstall_confirm_with_data": "Are you sure you want to uninstall Deep Reader and DELETE all user data? This cannot be undone!",
+        "uninstall_title": "Deep Reader Uninstall",
+        "finish": "Finish",
+        "back": "Back",
+        "next": "Next",
+        "cancel": "Cancel",
+        "install": "Install",
+        "yes": "Yes",
+        "no": "No",
+        "ok": "OK",
+        "error_write_env": "Failed to write .env file. Please check folder permissions.",
+        "info_old_version": "An older version of Deep Reader is installed. Would you like to uninstall it first?",
+        "info_close_app": "Please close any running Deep Reader windows before continuing."
+      },
+      "messages": {
+        "install_success": "Deep Reader installed successfully!",
+        "uninstall_success": "Deep Reader uninstalled successfully.",
+        "reboot_required": "You must restart your computer for the changes to take effect. Restart now?",
+        "dir_not_empty": "The selected folder is not empty. Do you want to continue?",
+        "no_admin": "This installation requires administrator privileges. Please run as Administrator.",
+        "old_version_found": "Older version detected. Uninstall it before continuing?",
+        "close_app": "Please close Deep Reader before continuing."
+      }
+    }
+  }
+}
