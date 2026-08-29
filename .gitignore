@@ -81,3 +81,5 @@ desktop.ini
 *.temp
 *.wav
 _dagitim/
+setup/fix_*.py
+setup/patch*.py

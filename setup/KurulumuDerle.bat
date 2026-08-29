@@ -1,22 +1,50 @@
 @echo off
 REM =====================================================================
 REM  Derin Okuyucu - Kurulum EXE Derleme (Launcher for PowerShell)
-REM  TUM MANTIK KurulumuDerle.ps1 icindedir (Batch'in & karakteri, Turkce
-REM  karakter, bosluk gibi sorunlari cozmek icin PowerShell kullanilir).
 REM =====================================================================
 chcp 65001 >nul
 
-set "SCRIPT_FULL=%~dp0KurulumuDerle.ps1"
-if NOT EXIST "%SCRIPT_FULL%" (
-    echo [HATA] KurulumuDerle.ps1 bulunamadi: %SCRIPT_FULL%
-    echo Lutfen dosyanin setup klasoru icinde oldugundan emin olun.
-    pause
-    exit /b 1
+REM Uzun yol (MAX_PATH) sorununu cozmek icin gecici bir surucu (X:) olustur.
+set "PROJ_DIR=%~dp0.."
+pushd "%PROJ_DIR%"
+set "PROJ_DIR=%CD%"
+popd
+
+REM Bosta bir surucu harfi bul
+set "DRIVE_LETTER="
+for %%D in (X Y Z W V U T S R Q P O N M L K J I H G F E) do (
+    if not exist %%D:\ (
+        set "DRIVE_LETTER=%%D"
+        goto :found_drive
+    )
+)
+:found_drive
+
+if defined DRIVE_LETTER (
+    echo [INFO] Uzun yol sorunu icin %DRIVE_LETTER%: surucusu olusturuluyor...
+    subst %DRIVE_LETTER%: "%PROJ_DIR%"
+    set "SCRIPT_FULL=%DRIVE_LETTER%:\setup\KurulumuDerle.ps1"
+    
+    REM PowerShell'i gecici surucuden baslat
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '%DRIVE_LETTER%:\setup\KurulumuDerle.ps1'"
+    set "EXIT_CODE=%ERRORLEVEL%"
+    
+    REM Isimiz bitince surucuyu sil
+    subst %DRIVE_LETTER%: /D
+) else (
+    set "SCRIPT_FULL=%~dp0KurulumuDerle.ps1"
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%SCRIPT_FULL%"
+    set "EXIT_CODE=%ERRORLEVEL%"
 )
 
-REM PowerShell ExecutionPolicy Bypass ile (kullanici imza zorunlulugunu kaldir)
-REM -NoProfile kullanicinin kendi profile scriptlerinin calismasini engeller
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%SCRIPT_FULL%"
+if %EXIT_CODE% NEQ 0 (
+    echo.
+    echo [HATA] Derleme islemi basarisiz oldu. Exit Code: %EXIT_CODE%
+    pause
+) else (
+    echo.
+    echo [BILGI] Derleme basariyla tamalandi! EXE dosyasi _dagitim klasorundedir.
+    pause
+)
 
-set "EXIT_CODE=%ERRORLEVEL%"
 exit /b %EXIT_CODE%

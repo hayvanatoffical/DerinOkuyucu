@@ -49,6 +49,7 @@ def esc_iss_value(s: Any) -> str:
     ss = str(s)
     ss = ss.replace("\\", "\\\\")
     ss = ss.replace("\"", "\\\"")
+    ss = ss.replace("'", "''")
     return ss
 
 
@@ -380,11 +381,11 @@ def write_api_consts(data: Dict[str, Any], out) -> None:
         #   #define X """value"""    =>    {#X} genislediginde "value" (PASCAL STRING SABITI) olur.
         # Boylece ISS dosyasinda direkt := {#ApiEnvName_0} yazdigimizda tırnaklarla birlikte gelir.
         # Boolean defines ise oldugu gibi (True/False) ciktilanir (pascal keyword).
-        lines.append(f'#define ApiEnvName_{i}      """{env_name}"""')
+        lines.append(f'#define ApiEnvName_{i}      "{env_name}"')
         lines.append(f'#define ApiIsPassword_{i}   {is_pw}')
-        lines.append(f'#define ApiLabelTR_{i}      """{lbl_tr}"""')
-        lines.append(f'#define ApiLabelEN_{i}      """{lbl_en}"""')
-        lines.append(f'#define ApiHelpHint_{i}     """{hint}"""')
+        lines.append(f'#define ApiLabelTR_{i}      "{lbl_tr}"')
+        lines.append(f'#define ApiLabelEN_{i}      "{lbl_en}"')
+        lines.append(f'#define ApiHelpHint_{i}     "{hint}"')
     lines.append("")
 
     # Legacy geriye donuk uyumluluk (tek satirli defines, kullanilmiyor ama tutalim)

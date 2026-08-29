@@ -89,23 +89,23 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 ;  [Messages] - Dil bazli wizard metinleri (override)
 ; ============================================================
 [Messages]
-turkish.WelcomeLabel1=%n%n{#TR_WIZARD_WELCOME_TITLE}%n%n
-turkish.WelcomeLabel2={#TR_WIZARD_WELCOME_SUBTITLE}.%n%n{#TR_WIZARD_WELCOME_PROMPT}
+turkish.WelcomeLabel1=%n%n'{#TR_WIZARD_WELCOME_TITLE}'%n%n
+turkish.WelcomeLabel2='{#TR_WIZARD_WELCOME_SUBTITLE}'.%n%n'{#TR_WIZARD_WELCOME_PROMPT}'
 
-english.WelcomeLabel1=%n%n{#EN_WIZARD_WELCOME_TITLE}%n%n
-english.WelcomeLabel2={#EN_WIZARD_WELCOME_SUBTITLE}.%n%n{#EN_WIZARD_WELCOME_PROMPT}
+english.WelcomeLabel1=%n%n'{#EN_WIZARD_WELCOME_TITLE}'%n%n
+english.WelcomeLabel2='{#EN_WIZARD_WELCOME_SUBTITLE}'.%n%n'{#EN_WIZARD_WELCOME_PROMPT}'
 
-turkish.SelectDirLabel3={#TR_WIZARD_SELECT_DIR_PROMPT}
-english.SelectDirLabel3={#EN_WIZARD_SELECT_DIR_PROMPT}
+turkish.SelectDirLabel3='{#TR_WIZARD_SELECT_DIR_PROMPT}'
+english.SelectDirLabel3='{#EN_WIZARD_SELECT_DIR_PROMPT}'
 
-turkish.ReadyLabel2={#TR_WIZARD_READY_PROMPT}
-english.ReadyLabel2={#EN_WIZARD_READY_PROMPT}
+turkish.ReadyLabel2='{#TR_WIZARD_READY_PROMPT}'
+english.ReadyLabel2='{#EN_WIZARD_READY_PROMPT}'
 
-turkish.FinishedHeadingLabel={#TR_WIZARD_COMPLETE_TITLE}
-english.FinishedHeadingLabel={#EN_WIZARD_COMPLETE_TITLE}
+turkish.FinishedHeadingLabel='{#TR_WIZARD_COMPLETE_TITLE}'
+english.FinishedHeadingLabel='{#EN_WIZARD_COMPLETE_TITLE}'
 
-turkish.FinishedLabel1={#TR_WIZARD_COMPLETE_SUBTITLE}
-english.FinishedLabel1={#EN_WIZARD_COMPLETE_SUBTITLE}
+turkish.FinishedLabel1='{#TR_WIZARD_COMPLETE_SUBTITLE}'
+english.FinishedLabel1='{#EN_WIZARD_COMPLETE_SUBTITLE}'
 
 turkish.BeveledLabel={#AppName} v{#AppVersion}
 english.BeveledLabel={#AppNameEN} v{#AppVersion}
@@ -162,14 +162,14 @@ turkish.AssocFileProgram={#TR_TASKS_FILEASSOC_NAME}
 english.AssocFileProgram={#EN_TASKS_FILEASSOC_NAME}
 
 ; ---- Post-install [Run] checkbox aciklamalari ----
-turkish.RunAppSimdi={#TR_WIZARD_COMPLETE_RUN_NOW}
-turkish.RunOpenFolder={#TR_WIZARD_COMPLETE_OPEN_FOLDER}
-turkish.RunReadMe={#TR_WIZARD_COMPLETE_README}
+turkish.RunAppSimdi='{#TR_WIZARD_COMPLETE_RUN_NOW}'
+turkish.RunOpenFolder='{#TR_WIZARD_COMPLETE_OPEN_FOLDER}'
+turkish.RunReadMe='{#TR_WIZARD_COMPLETE_README}'
 turkish.AppDataFolder=Kullanici Verileri Klasorunu Ac
 
-english.RunAppSimdi={#EN_WIZARD_COMPLETE_RUN_NOW}
-english.RunOpenFolder={#EN_WIZARD_COMPLETE_OPEN_FOLDER}
-english.RunReadMe={#EN_WIZARD_COMPLETE_README}
+english.RunAppSimdi='{#EN_WIZARD_COMPLETE_RUN_NOW}'
+english.RunOpenFolder='{#EN_WIZARD_COMPLETE_OPEN_FOLDER}'
+english.RunReadMe='{#EN_WIZARD_COMPLETE_README}'
 english.AppDataFolder=Open User Data Folder
 
 ; ============================================================
@@ -396,6 +396,8 @@ end;
 //   ISPP indexlenmis define'lar (ApiEnvName_0..9, ApiLabelTR_0..9, vb.)
 //   ile her API alanı TEK TEK uretılır (#if ile derleme zamani acilimi).
 procedure CreateAPIPage;
+var
+  DummyEdit: Integer;
 begin
   if APIInitialized then Exit;
   APIInitialized := True;
@@ -404,152 +406,122 @@ begin
 
   if CurLangIsTR then begin
     APIPage := CreateInputQueryPage(wpSelectDir,
-      {#TR_WIZARD_API_CONFIG_TITLE},
-      {#TR_WIZARD_API_CONFIG_SUBTITLE},
-      {#TR_WIZARD_API_CONFIG_DESCRIPTION});
+      '{#TR_WIZARD_API_CONFIG_TITLE}',
+      '{#TR_WIZARD_API_CONFIG_SUBTITLE}',
+      '{#TR_WIZARD_API_CONFIG_DESCRIPTION}');
   end else begin
     APIPage := CreateInputQueryPage(wpSelectDir,
-      {#EN_WIZARD_API_CONFIG_TITLE},
-      {#EN_WIZARD_API_CONFIG_SUBTITLE},
-      {#EN_WIZARD_API_CONFIG_DESCRIPTION});
+      '{#EN_WIZARD_API_CONFIG_TITLE}',
+      '{#EN_WIZARD_API_CONFIG_SUBTITLE}',
+      '{#EN_WIZARD_API_CONFIG_DESCRIPTION}');
   end;
 
-  // === 1) API alanlarini tek tek ekle ===
+  // === 1) API alanlarini tek tek ekle (S_ helper TR/EN secimini yapar) ===
   #if ApiKeyCount >= 1
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_0}, {#ApiIsPassword_0})
-    else
-      APIPage.Add({#ApiLabelEN_0}, {#ApiIsPassword_0});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_0}', '{#ApiLabelEN_0}'), ('{#ApiIsPassword_0}' = 'True'));
   #endif
   #if ApiKeyCount >= 2
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_1}, {#ApiIsPassword_1})
-    else
-      APIPage.Add({#ApiLabelEN_1}, {#ApiIsPassword_1});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_1}', '{#ApiLabelEN_1}'), ('{#ApiIsPassword_1}' = 'True'));
   #endif
   #if ApiKeyCount >= 3
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_2}, {#ApiIsPassword_2})
-    else
-      APIPage.Add({#ApiLabelEN_2}, {#ApiIsPassword_2});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_2}', '{#ApiLabelEN_2}'), ('{#ApiIsPassword_2}' = 'True'));
   #endif
   #if ApiKeyCount >= 4
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_3}, {#ApiIsPassword_3})
-    else
-      APIPage.Add({#ApiLabelEN_3}, {#ApiIsPassword_3});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_3}', '{#ApiLabelEN_3}'), ('{#ApiIsPassword_3}' = 'True'));
   #endif
   #if ApiKeyCount >= 5
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_4}, {#ApiIsPassword_4})
-    else
-      APIPage.Add({#ApiLabelEN_4}, {#ApiIsPassword_4});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_4}', '{#ApiLabelEN_4}'), ('{#ApiIsPassword_4}' = 'True'));
   #endif
   #if ApiKeyCount >= 6
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_5}, {#ApiIsPassword_5})
-    else
-      APIPage.Add({#ApiLabelEN_5}, {#ApiIsPassword_5});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_5}', '{#ApiLabelEN_5}'), ('{#ApiIsPassword_5}' = 'True'));
   #endif
   #if ApiKeyCount >= 7
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_6}, {#ApiIsPassword_6})
-    else
-      APIPage.Add({#ApiLabelEN_6}, {#ApiIsPassword_6});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_6}', '{#ApiLabelEN_6}'), ('{#ApiIsPassword_6}' = 'True'));
   #endif
   #if ApiKeyCount >= 8
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_7}, {#ApiIsPassword_7})
-    else
-      APIPage.Add({#ApiLabelEN_7}, {#ApiIsPassword_7});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_7}', '{#ApiLabelEN_7}'), ('{#ApiIsPassword_7}' = 'True'));
   #endif
   #if ApiKeyCount >= 9
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_8}, {#ApiIsPassword_8})
-    else
-      APIPage.Add({#ApiLabelEN_8}, {#ApiIsPassword_8});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_8}', '{#ApiLabelEN_8}'), ('{#ApiIsPassword_8}' = 'True'));
   #endif
   #if ApiKeyCount >= 10
-    if CurLangIsTR then
-      APIPage.Add({#ApiLabelTR_9}, {#ApiIsPassword_9})
-    else
-      APIPage.Add({#ApiLabelEN_9}, {#ApiIsPassword_9});
+    DummyEdit := APIPage.Add(S_('{#ApiLabelTR_9}', '{#ApiLabelEN_9}'), ('{#ApiIsPassword_9}' = 'True'));
   #endif
 
   // === 2) Hint (yardım URL'leri) tek tek ata ===
   #if ApiKeyCount >= 1
     if Assigned(APIPage.Edits[0]) then begin
       APIPage.Edits[0].ShowHint := True;
-      if {#ApiHelpHint_0} <> '' then
-        APIPage.Edits[0].Hint := {#ApiHelpHint_0};
+      if '{#ApiHelpHint_0}' <> '' then
+        APIPage.Edits[0].Hint := '{#ApiHelpHint_0}';
     end;
   #endif
   #if ApiKeyCount >= 2
     if Assigned(APIPage.Edits[1]) then begin
       APIPage.Edits[1].ShowHint := True;
-      if {#ApiHelpHint_1} <> '' then
-        APIPage.Edits[1].Hint := {#ApiHelpHint_1};
+      if '{#ApiHelpHint_1}' <> '' then
+        APIPage.Edits[1].Hint := '{#ApiHelpHint_1}';
     end;
   #endif
   #if ApiKeyCount >= 3
     if Assigned(APIPage.Edits[2]) then begin
       APIPage.Edits[2].ShowHint := True;
-      if {#ApiHelpHint_2} <> '' then
-        APIPage.Edits[2].Hint := {#ApiHelpHint_2};
+      if '{#ApiHelpHint_2}' <> '' then
+        APIPage.Edits[2].Hint := '{#ApiHelpHint_2}';
     end;
   #endif
   #if ApiKeyCount >= 4
     if Assigned(APIPage.Edits[3]) then begin
       APIPage.Edits[3].ShowHint := True;
-      if {#ApiHelpHint_3} <> '' then
-        APIPage.Edits[3].Hint := {#ApiHelpHint_3};
+      if '{#ApiHelpHint_3}' <> '' then
+        APIPage.Edits[3].Hint := '{#ApiHelpHint_3}';
     end;
   #endif
   #if ApiKeyCount >= 5
     if Assigned(APIPage.Edits[4]) then begin
       APIPage.Edits[4].ShowHint := True;
-      if {#ApiHelpHint_4} <> '' then
-        APIPage.Edits[4].Hint := {#ApiHelpHint_4};
+      if '{#ApiHelpHint_4}' <> '' then
+        APIPage.Edits[4].Hint := '{#ApiHelpHint_4}';
     end;
   #endif
   #if ApiKeyCount >= 6
     if Assigned(APIPage.Edits[5]) then begin
       APIPage.Edits[5].ShowHint := True;
-      if {#ApiHelpHint_5} <> '' then
-        APIPage.Edits[5].Hint := {#ApiHelpHint_5};
+      if '{#ApiHelpHint_5}' <> '' then
+        APIPage.Edits[5].Hint := '{#ApiHelpHint_5}';
     end;
   #endif
   #if ApiKeyCount >= 7
     if Assigned(APIPage.Edits[6]) then begin
       APIPage.Edits[6].ShowHint := True;
-      if {#ApiHelpHint_6} <> '' then
-        APIPage.Edits[6].Hint := {#ApiHelpHint_6};
+      if '{#ApiHelpHint_6}' <> '' then
+        APIPage.Edits[6].Hint := '{#ApiHelpHint_6}';
     end;
   #endif
   #if ApiKeyCount >= 8
     if Assigned(APIPage.Edits[7]) then begin
       APIPage.Edits[7].ShowHint := True;
-      if {#ApiHelpHint_7} <> '' then
-        APIPage.Edits[7].Hint := {#ApiHelpHint_7};
+      if '{#ApiHelpHint_7}' <> '' then
+        APIPage.Edits[7].Hint := '{#ApiHelpHint_7}';
     end;
   #endif
   #if ApiKeyCount >= 9
     if Assigned(APIPage.Edits[8]) then begin
       APIPage.Edits[8].ShowHint := True;
-      if {#ApiHelpHint_8} <> '' then
-        APIPage.Edits[8].Hint := {#ApiHelpHint_8};
+      if '{#ApiHelpHint_8}' <> '' then
+        APIPage.Edits[8].Hint := '{#ApiHelpHint_8}';
     end;
   #endif
   #if ApiKeyCount >= 10
     if Assigned(APIPage.Edits[9]) then begin
       APIPage.Edits[9].ShowHint := True;
-      if {#ApiHelpHint_9} <> '' then
-        APIPage.Edits[9].Hint := {#ApiHelpHint_9};
+      if '{#ApiHelpHint_9}' <> '' then
+        APIPage.Edits[9].Hint := '{#ApiHelpHint_9}';
     end;
   #endif
 
   // === 3) Skip checkbox - her zaman son editin altina yerlesir ===
-  if Assigned(APIPage) and Assigned(APIPage.Edits)
+  if Assigned(APIPage)
      and Assigned(APIPage.Edits[{#ApiKeyCount}-1]) then begin
     APISkip := TCheckbox.Create(APIPage.Surface);
     APISkip.Parent := APIPage.Surface;
@@ -558,10 +530,7 @@ begin
                  + ScaleY(20);
     APISkip.Left := ScaleX(10);
     APISkip.Width := APIPage.SurfaceWidth - ScaleX(20);
-    if CurLangIsTR then
-      APISkip.Caption := {#TR_WIZARD_API_CONFIG_SKIP}
-    else
-      APISkip.Caption := {#EN_WIZARD_API_CONFIG_SKIP};
+    APISkip.Caption := S_('{#TR_WIZARD_API_CONFIG_SKIP}', '{#EN_WIZARD_API_CONFIG_SKIP}');
     APISkip.Checked := False;
   end;
 end;
@@ -610,27 +579,127 @@ begin
   content := content + '# Generated by setup wizard.' + #13#10;
   content := content + '' + #13#10;
 
-  // API anahtarlari
-  for i := 0 to API_KEY_COUNT - 1 do begin
-    if Assigned(APIPage) and Assigned(APIPage.Edits[i]) then begin
-      val := Trim(APIPage.Edits[i].Text);
+  // API anahtarlari tek tek (ISPP loop substitution)
+  #if ApiKeyCount >= 1
+    if Assigned(APIPage) and Assigned(APIPage.Edits[0]) then begin
+      val := Trim(APIPage.Edits[0].Text);
       if val <> '' then begin
-        line := API_ENV_NAMES[i] + '=' + val;
+        line := '{#ApiEnvName_0}=' + val;
       end else begin
-        line := '# ' + API_ENV_NAMES[i] + '=your_key_here';
+        line := '# {#ApiEnvName_0}=your_key_here';
       end;
       content := content + line + #13#10;
     end;
-  end;
+  #endif
+  #if ApiKeyCount >= 2
+    if Assigned(APIPage) and Assigned(APIPage.Edits[1]) then begin
+      val := Trim(APIPage.Edits[1].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_1}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_1}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+  #if ApiKeyCount >= 3
+    if Assigned(APIPage) and Assigned(APIPage.Edits[2]) then begin
+      val := Trim(APIPage.Edits[2].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_2}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_2}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+  #if ApiKeyCount >= 4
+    if Assigned(APIPage) and Assigned(APIPage.Edits[3]) then begin
+      val := Trim(APIPage.Edits[3].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_3}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_3}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+  #if ApiKeyCount >= 5
+    if Assigned(APIPage) and Assigned(APIPage.Edits[4]) then begin
+      val := Trim(APIPage.Edits[4].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_4}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_4}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+  #if ApiKeyCount >= 6
+    if Assigned(APIPage) and Assigned(APIPage.Edits[5]) then begin
+      val := Trim(APIPage.Edits[5].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_5}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_5}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+  #if ApiKeyCount >= 7
+    if Assigned(APIPage) and Assigned(APIPage.Edits[6]) then begin
+      val := Trim(APIPage.Edits[6].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_6}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_6}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+  #if ApiKeyCount >= 8
+    if Assigned(APIPage) and Assigned(APIPage.Edits[7]) then begin
+      val := Trim(APIPage.Edits[7].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_7}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_7}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+  #if ApiKeyCount >= 9
+    if Assigned(APIPage) and Assigned(APIPage.Edits[8]) then begin
+      val := Trim(APIPage.Edits[8].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_8}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_8}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+  #if ApiKeyCount >= 10
+    if Assigned(APIPage) and Assigned(APIPage.Edits[9]) then begin
+      val := Trim(APIPage.Edits[9].Text);
+      if val <> '' then begin
+        line := '{#ApiEnvName_9}=' + val;
+      end else begin
+        line := '# {#ApiEnvName_9}=your_key_here';
+      end;
+      content := content + line + #13#10;
+    end;
+  #endif
+
   content := content + #13#10;
 
   // UTF-8 BOM'siz dosya yaz
   Result := SaveStringToFile(envPath, content, False);
 
   if (not Result) and (CurLangIsTR) then begin
-    MsgBox({#TR_WIZARD_ERROR_WRITE_ENV}, mbError, MB_OK);
+    MsgBox('{#TR_WIZARD_ERROR_WRITE_ENV}', mbError, MB_OK);
   end else if not Result then begin
-    MsgBox({#EN_WIZARD_ERROR_WRITE_ENV}, mbError, MB_OK);
+    MsgBox('{#EN_WIZARD_ERROR_WRITE_ENV}', mbError, MB_OK);
   end;
 end;
 
@@ -709,9 +778,9 @@ begin
     UninstallStr := GetAnyUninstallString;
     if UninstallStr <> '' then begin
       if CurLangIsTR then
-        Prompt := {#TR_WIZARD_INFO_OLD_VERSION}
+        Prompt := '{#TR_WIZARD_INFO_OLD_VERSION}'
       else
-        Prompt := {#EN_WIZARD_INFO_OLD_VERSION};
+        Prompt := '{#EN_WIZARD_INFO_OLD_VERSION}';
       if MsgBox(Prompt, mbConfirmation, MB_YESNO) = IDYES then begin
         // UninstallString: "C:\...\unins000.exe" /SILENT  (ya da /VERYSILENT)
         // Exec 2 arguman alir: program ve parametreler
@@ -740,11 +809,6 @@ begin
   end;
 end;
 
-// ========== Cancel onayi ==========
-function CancelButtonClick(const CurPageID: Integer; const Confirm: Boolean): Boolean;
-begin
-  Result := True;
-end;
 
 // ========== Kaldirici onay (ozellestirilmis) ==========
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
